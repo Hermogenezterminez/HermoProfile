@@ -7,19 +7,32 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
 
+    <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo">Hermo.dev</div>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
+        <div class="logo">Hermos profile</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="nav-item active">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#skills" class="nav-item">Skills</a></li>
+            <li><a href="#projects" class="nav-item">Projects</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
         </ul>
-        <button id="themeToggle">☀</button>
+        <button id="themeToggle" aria-label="Toggle dark/light mode">☀</button>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
     </nav>
 
+    <!-- Hero / Home -->
     <section id="home" class="hero">
+        <canvas id="particleCanvas"></canvas>
         <div class="hero-text">
             <h1>Hello, I'm <span>Hermogenez R. Terminez Jr.</span></h1>
             <h2 id="typing"></h2>
@@ -27,14 +40,18 @@
                 A graduating Computer Science student passionate about software
                 development, artificial intelligence, and emerging technologies.
             </p>
-            <a href="#about" class="btn">Explore More</a>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">Explore More</a>
+                <button class="btn btn-outline" id="downloadCV">📄 Download CV</button>
+                <button class="btn btn-outline" id="hireMeBtn">💼 Hire Me</button>
+            </div>
         </div>
-
         <div class="hero-image">
             <img src="profile.jpg" alt="Profile Picture">
         </div>
     </section>
 
+    <!-- About -->
     <section id="about" class="card">
         <h2>About Me</h2>
         <p>
@@ -43,63 +60,121 @@
             about AI, cybersecurity, and system development. I believe that
             continuous learning is the key to becoming a great developer.
         </p>
+        <button class="btn btn-secondary" id="moreAboutBtn">More About Me</button>
     </section>
 
+    <!-- Skills -->
     <section id="skills" class="card">
         <h2>Technical Skills</h2>
-
         <div class="skill">
             <span>Java</span>
-            <div class="bar"><div class="fill" data-width="85%"></div></div>
+            <span class="skill-percent">0%</span>
+            <div class="bar"><div class="fill" data-width="85"></div></div>
         </div>
-
         <div class="skill">
             <span>C Programming</span>
-            <div class="bar"><div class="fill" data-width="80%"></div></div>
+            <span class="skill-percent">0%</span>
+            <div class="bar"><div class="fill" data-width="80"></div></div>
         </div>
-
         <div class="skill">
             <span>HTML / CSS / JavaScript</span>
-            <div class="bar"><div class="fill" data-width="75%"></div></div>
+            <span class="skill-percent">0%</span>
+            <div class="bar"><div class="fill" data-width="75"></div></div>
         </div>
-
         <div class="skill">
             <span>Git & GitHub</span>
-            <div class="bar"><div class="fill" data-width="70%"></div></div>
+            <span class="skill-percent">0%</span>
+            <div class="bar"><div class="fill" data-width="70"></div></div>
         </div>
     </section>
 
+    <!-- Projects -->
     <section id="projects" class="card">
         <h2>Projects</h2>
-
         <div class="project-grid">
-            <div class="project-card">
+            <div class="project-card" data-project="0">
                 <h3>Smart Waste Segregation System</h3>
-                <p>
-                    An intelligent trash bin that automatically classifies waste.
-                </p>
+                <p>An intelligent trash bin that automatically classifies waste.</p>
+                <span class="click-hint">Click for details →</span>
             </div>
-
-            <div class="project-card">
+            <div class="project-card" data-project="1">
                 <h3>Bus Ticket Information System</h3>
-                <p>
-                    A database-driven application for fare and route management.
-                </p>
+                <p>A database-driven application for fare and route management.</p>
+                <span class="click-hint">Click for details →</span>
             </div>
-
-            <div class="project-card">
+            <div class="project-card" data-project="2">
                 <h3>Portfolio Website</h3>
-                <p>
-                    A responsive portfolio website showcasing my skills and work.
-                </p>
+                <p>A responsive portfolio website showcasing my skills and work.</p>
+                <span class="click-hint">Click for details →</span>
             </div>
         </div>
     </section>
 
+    <!-- Contact -->
+    <section id="contact" class="card">
+        <h2>Get In Touch</h2>
+        <p>I'm always open to new opportunities. Feel free to reach out!</p>
+        <div class="contact-links">
+            <a href="mailto:hermo@example.com" class="contact-icon" title="Email">✉️</a>
+            <a href="#" class="contact-icon" title="LinkedIn">🔗</a>
+            <a href="#" class="contact-icon" title="GitHub">🐙</a>
+            <a href="#" class="contact-icon" title="Twitter">🐦</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer>
-        <p>© 2026 Hermogenez R. Terminez Jr. | Built with HTML, CSS & JavaScript</p>
+        <p>© 2026 Hermogenez R. Terminez Jr. | Built with passion & JavaScript</p>
     </footer>
 
+    <!-- Back to Top -->
+    <button id="backToTop" title="Back to top">↑</button>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modalImage" src="" alt="Project Screenshot">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDescription"></p>
+            <div class="modal-tech" id="modalTech"></div>
+            <div class="modal-buttons">
+                <a href="#" id="modalLive" class="btn btn-primary" target="_blank">Live Demo</a>
+                <a href="#" id="modalGitHub" class="btn btn-secondary" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hire Me / Contact Form Modal -->
+    <div id="hireModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Let's Work Together</h3>
+            <form id="contactForm">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <textarea id="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+                <p id="formFeedback" style="margin-top:10px; display:none;"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- More About Me Modal -->
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>More About Me</h3>
+            <p>I'm a tech enthusiast who loves turning ideas into reality through code. Outside of programming, I enjoy basketball, gaming, and contributing to open-source projects. My goal is to become a full-stack developer and create impactful digital experiences.</p>
+            <p><strong>Education:</strong> BS Computer Science, BSCS 4A</p>
+            <p><strong>Interests:</strong> AI, Cybersecurity, IoT, Web Dev</p>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (free, no credit card) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <!-- Your main script -->
     <script src="script.js"></script>
 </body>
 </html>
